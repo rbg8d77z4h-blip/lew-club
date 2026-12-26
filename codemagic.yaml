@@ -1,0 +1,21 @@
+workflows:
+  ios:
+    name: iOS IPA（未签名，自签用）
+    max_build_duration: 60
+    environment:
+      flutter: 3.50.4
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: 安装依赖
+        script: flutter pub get
+      - name: 构建 iOS（未签名）
+        script: flutter build ios --release --no-codesign
+      - name: 打包为 IPA
+        script: |
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          cp -r Runner.app Payload/
+          zip -qry Runner.ipa Payload
+    artifacts:
+      - build/ios/iphoneos/Runner.ipa
